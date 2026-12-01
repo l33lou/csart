@@ -416,6 +416,34 @@ section h2 {
   opacity: 0.75;
 }
 
+/* ADAPTATION MOBILE : TAILLE DES ÉTOILES FIXES */
+@media (max-width: 768px) {
+  /* Étoile 0 : Moyenne Haut Droite */
+  #fixed-star-0 {
+    width: 30px; /* au lieu de 50px */
+  }
+
+  /* Étoile 1 : Grande Bas Gauche */
+  #fixed-star-1 {
+    width: 60px; /* au lieu de 110px */
+  }
+
+  /* Étoile 2 : Moyenne Haut Gauche */
+  #fixed-star-2 {
+    width: 35px; /* au lieu de 55px */
+  }
+
+  /* Étoile 3 : Petite Bas Droite */
+  #fixed-star-3 {
+    width: 25px; /* au lieu de 45px */
+  }
+
+  /* Étoile 4 : Très petite Centre Droite */
+  #fixed-star-4 {
+    width: 20px; /* au lieu de 32px */
+  }
+}
+
 /* ------------------------------------------------------------------------
    SECTION GUIRLANDE PHOTO
    ------------------------------------------------------------------------ */
@@ -434,17 +462,14 @@ section h2 {
   padding: 0 3rem 1.5rem 3rem;
   overflow-x: auto;
   scroll-behavior: smooth;
-  scrollbar-width: thin;
-  scrollbar-color: var(--accent-rose) transparent;
+  /* 1. Masquer la barre sur Firefox, IE et Edge classique */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
+/* 2. Masquer la barre sur WebKit (Chrome, Safari, Edge moderne) */
 .garland-container::-webkit-scrollbar {
-  height: 6px;
-}
-
-.garland-container::-webkit-scrollbar-thumb {
-  background-color: var(--accent-rose);
-  border-radius: 10px;
+  display: none;
 }
 
 /* Éléments de la guirlande */
