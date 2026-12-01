@@ -894,7 +894,7 @@ section h2 {
 /* Style de carte dérivé de .eq-card avec texture */
 .event-card {
   background-color: var(--bg-card);
-  background-image: url('images/metal-swirls.jpg') center/cover no-repeat;
+  background-image: url('images/metal-swirls.jpg');
   background-blend-mode: soft-light;
 
   border: 1px solid var(--accent-plum);
@@ -908,6 +908,38 @@ section h2 {
 
 .event-card p {
   color: var(--text-light);
+}
+
+.event-card a,
+.event-card a:visited {
+  color: var(--accent-rose);
+  font-weight: 500;
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 2px;
+  transition: color 0.3s ease;
+}
+
+.event-card a::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: var(--accent-rose);
+  transform: scaleX(0);
+  transform-origin: bottom right;
+  transition: transform 0.3s ease-in-out;
+}
+
+.event-card a:hover {
+  color: var(--accent-rose);
+}
+
+.event-card a:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
 }
 
 /*Élévation de la carte & bordure dorée */
